@@ -1,0 +1,7 @@
+[Unit]
+Description=Stop capture after watchdog failure
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=-/usr/bin/systemctl kill --kill-whom=all --signal=SIGKILL epilaniya-protected-capture.service

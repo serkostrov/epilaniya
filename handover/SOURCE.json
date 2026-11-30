@@ -1,0 +1,241 @@
+{
+  "verified_at": "2026-11-25",
+  "source": "GitHub rothenberger01/epilaniya main",
+  "epilaniya_commit": "cc4dd9012b24d792aa0019156f1cb14ce9fe8404",
+  "corteza_upstream_commit": "3835dfc4ac8bd89381753f09042ad147a4502576",
+  "source_hash_manifest": "handover/SOURCE.sha256",
+  "corteza_build_input_hash_manifest": "handover/CORTEZA-SERVER.sha256",
+  "source_definition": "Quoted Git main snapshot with listed materialized delivery changes, local runtime derivatives and verified path reorganization",
+  "corteza_selection": [
+    "server/",
+    "locale/",
+    "LICENSE",
+    "README.md",
+    ".gitignore"
+  ],
+  "registry_generation": "scripts/ci/fresh-registry.py in isolated temp; namespace/module IDs reset",
+  "checked_public_corteza_fixture_signatures": 8,
+  "source_file_count": 7047,
+  "corteza_server_file_count": 5535,
+  "excluded_epilaniya_source_entries_by_reason": {
+    "root-document-or-tooling": 16,
+    "generated-evidence-or-export": 14,
+    "historical-or-evidence-doc": 56,
+    "workspace-or-tooling": 1,
+    "screenshots-or-their-index": 18,
+    "superseded-delivery": 9
+  },
+  "business_signature_review": {
+    "phone-like-paths": 47,
+    "source-names-to-review": 2
+  },
+  "artifact_scope": {
+    "git_history": false,
+    "live_environment": false,
+    "private_import_inputs": false,
+    "upstream_dependency": "Corteza server/vendor is pinned Go source required by -mod=vendor",
+    "upstream_unbundled_components": [
+      "native webapp release downloads during runtime.prepare",
+      "upstream client and auxiliary components"
+    ]
+  },
+  "credential_review": {
+    "epilaniya_secret_format_matches": 0,
+    "static_candidates_reviewed": "Synthetic auth fixtures, credential field names, runtime VK token reference",
+    "upstream_public_fixture_format_matches": 8
+  },
+  "local_checks": {
+    "sha256_source_manifest": "passed",
+    "sha256_corteza_server_manifest": "passed",
+    "yclients_offline_normalization_synthetic_tests": 7,
+    "cli_help": [
+      "scripts/migration/normalize_yclients_export.py",
+      "scripts/migration/run_yclients_multibranch_visits.py",
+      "scripts/deploy/local_frontend_release.py"
+    ],
+    "node_syntax": [
+      "modules/domain/server.mjs",
+      "modules/domain/migrate.mjs",
+      "scripts/worker.mjs"
+    ],
+    "schema_generator": "98 modules, 1199 fields, 40 workflows from clean registry",
+    "backend_node_24": {
+      "total": 991,
+      "passed": 949,
+      "failed": 0,
+      "skipped": 42
+    },
+    "gift_wheel_node_24": {
+      "total": 15,
+      "passed": 15,
+      "failed": 0
+    },
+    "crm_typecheck_node_24_pinned_dependencies": "passed",
+    "widget_typecheck": "passed",
+    "gift_crm_retry_intent_test": "passed",
+    "migration_0016_postgresql_16": "fresh scope, two applications, 15 columns, 4 indexes, no public table grants",
+    "migration_0016_bootstrap_and_journal_prefix_guard": "passed",
+    "crm_full_suite_node_24": {
+      "total": 561,
+      "passed": 558,
+      "failed": 3,
+      "all_failures_reproduced_on_unmodified_main": true,
+      "baseline_failure_files": [
+        "frontend/src/features/visits/edit-model.test.ts",
+        "frontend/tests/visit-status.test.ts"
+      ]
+    },
+    "gift_widget_browser": "Independent local mocked browser test and widget/loader HTTP smoke passed; exercised mobile and retry behavior"
+  },
+  "frontend_reference": {
+    "sha256": "cfa204921c08092f8b00f41f713eb7f894212aba4a8497982c6bfccb22aa3cd0",
+    "baseline_commit": "cc4dd9012b24d792aa0019156f1cb14ce9fe8404",
+    "active_frontend_commit": "5a7dad563a0f5663fada32795d929f9736dd3b15",
+    "active_frontend_build_id": "QnpaQ2qub8heRI7te7vc6",
+    "active_readback_utc_offset": "2026-11-25T22:49+03:00",
+    "changed_file": "frontend/src/features/visits/visit-detail.tsx",
+    "baseline_git_blob": "a43cb0a5d48f3ca8f93ad2baf21976133ddc7fe4",
+    "active_git_blob": "5f01538466ed5d2a81d2bc39c9e0a0b761ace06c",
+    "applied_to_delivery_source": true,
+    "materialized_path": "frontend/src/features/visits/visit-detail.tsx"
+  },
+  "local_runtime_derivatives": {
+    "config/generated/registry.json": "scripts/ci/fresh-registry.py clears environment IDs",
+    "config/generated/native-api.json": "scripts/config/generate.py from clean registry and blueprint",
+    "config/generated/schema.sql": "scripts/config/generate.py from clean registry and blueprint",
+    "config/generated/action-contracts.json": "Canonical current contracts for WF-02, WF-03 and WF-24; removed all environment-bound native workflow IDs from the exported document"
+  },
+  "omitted_environment_receipts": [
+    "config/generated/native-scopes.json",
+    "config/generated/native-workflows.json",
+    "config/seed/setup-records.json"
+  ],
+  "materialized_delivery_changes": {
+    "gift_wheel": {
+      "pull_request": "https://github.com/rothenberger01/epilaniya/pull/77",
+      "original_base_commit": "c6a7c5dd3c2a56e0898bc6ab8d3edf92d956edee",
+      "head_commit": "b97dc01fec4d7c20383ca996af7e308f482d2664",
+      "target_base_commit": "cc4dd9012b24d792aa0019156f1cb14ce9fe8404",
+      "status_on_github": "open draft, not merged",
+      "selected_pull_request_files": 46,
+      "excluded_historical_evidence_files": 7,
+      "conflicts_resolved": [
+        "frontend/src/features/communications/lead-workspace.tsx",
+        "modules/domain/auth.mjs",
+        "modules/domain/clients.mjs",
+        "modules/domain/command-schema.mjs",
+        "modules/domain/contracts.mjs",
+        "modules/domain/migrate.mjs",
+        "modules/domain/stored-receipt-replay.mjs",
+        "tests/domain/schema-startup.test.mjs"
+      ],
+      "widget_page": "widget/src/app/gift-wheel/page.tsx",
+      "embed_loader": "widget/public/embed/gift-wheel/v1/loader.js",
+      "migration": "migrations/domain/0016_gift_wheel.sql",
+      "included_path_sha256": {
+        ".gitignore": "9567f8db97be60279422f28c77756c8f71e38529fb62896cd6f2ca3f17a433b9",
+        "docs/gift-wheel-contract.md": "fcf1c542ddd88e829441cb5c41c052a4741b0181fc772920611aba8bbaaebd63",
+        "docs/gift-wheel-installation.md": "c97e76707c27e26c3bd4034be1b7ff281cac999b78178d56ba24a7c41b228baf",
+        "docs/implementation-contract.md": "381cd6047cade7cc5970a66e87df5554ec08eacf2719a68da0d379564cee6031",
+        "frontend/package.json": "5fcb3ce08d60c3c040d603d7763a44ff197548cd3fd1e509be4b10d99624ebf5",
+        "frontend/src/features/communications/lead-workspace.tsx": "dd41fede4f2ff015f1072dc7c00644ae34bf16fd1fb4f3d44b5a27fd68819aff",
+        "frontend/src/features/gift-wheel/gift-settings.tsx": "a7c4539e982637de20ad6e7bdd52e1cc2175e8f775cd316e0485a3a212ad874b",
+        "frontend/src/features/gift-wheel/intent.test.ts": "5e46a690e024fa1794e994f0348056b9a43e2fe84472349e3b45c6335f691c31",
+        "frontend/src/features/gift-wheel/lead-gifts.tsx": "9f3db7f84d90f7c19dc26c59c398bec0b87a65e9fb7b1fabd544ba5d10681b99",
+        "frontend/src/features/gift-wheel/model.ts": "443381bf5a9c903589b3cee5095b79ede99afd2db17da5a8fd288a39a2bdbee0",
+        "frontend/src/features/gift-wheel/use-gift-command.ts": "e923786fb564717d8bc59e73b6a4cd5b7043e6968198ebf55a7c595a0e16eafc",
+        "frontend/src/features/lead-settings/lead-settings-page.tsx": "b82792290256c74702554374584ae992fbb41e9df4221b4c1c8fa289cdfd590e",
+        "frontend/src/server/transport.ts": "bc144e7689ce472bfc9473beca28810abf4e273c62a571617cacea93781f536c",
+        "migrations/domain/0016_gift_wheel.sql": "2debb116cd87127f905e22dd521a88c7a31704cafb457bf346ad9a7ddb57d56b",
+        "modules/domain/access/access-management.mjs": "80e10ff50628be81636106d68021a86c294af35fd9f8768d4150bc48162d315d",
+        "modules/domain/access/auth.mjs": "00a1819799951a0dd900236c0b00df0f6053d2b6a6728837fb3b62729a1e5354",
+        "modules/domain/crm/clients.mjs": "2314301b0f452a18746024cd64992d831102bd24709445270e85e65599383281",
+        "modules/domain/operations/command-schema.mjs": "304fac073aff39640e056d1524951e461ab619dd991eb86ad58a7807189e4807",
+        "modules/domain/contracts.mjs": "3770c5f7c18803b3cd2a7783194e37d924855fb39c801b65bb6d005d5ce51e7f",
+        "modules/domain/engine.mjs": "da889a126265b36137248de85245a647008ee140d7487bd5ca607348a097bb54",
+        "modules/domain/handlers.mjs": "9d34e12bd2af77032e3a3a21ce644a949ddd99cca9bc0252caac9a293cae1c8f",
+        "modules/domain/migrate.mjs": "a8baf9a0232f6b937475be602ff9d8e877db88e76035701eab78b7c586f3ec66",
+        "modules/domain/schema-startup.mjs": "03c53f1af533be6b633004f5f758332577f78ba48a8062052afe25b4af33b39e",
+        "modules/domain/server.mjs": "f5939b9d8d2e1818e03c94d41795cf3358c061bc5f765f660ce392a4ac858b15",
+        "modules/domain/operations/stored-receipt-replay.mjs": "9267aeea4ab2787f0b182f4dc36f798c2f3579ef28982af97594bd1d133ceb1f",
+        "modules/gift-wheel/command.mjs": "bab61d5b50b04153ea731c7f7d6a39d9087a2eb782c06d1e0959418613f919b9",
+        "modules/gift-wheel/config.mjs": "0ad924c33d134a2b9b37ac9aa69792095c1929203ef2934a75309a892226ac17",
+        "modules/gift-wheel/gifts.mjs": "fced48a72947cd0b268ca6819eabd95892429d3373e9a4a6d585d0e695d03b54",
+        "modules/gift-wheel/http.mjs": "e5b9a10edf48a1a3258a222cd7fb6f4e507ccbeb5a10c8a3205c1996e3658785",
+        "modules/gift-wheel/settings.mjs": "7b96df3f3cecd177d75f080c17eb2d9ae95d06a0f2e6fa21818df8e199345833",
+        "modules/gift-wheel/validation.mjs": "683029ad7d2bd071646eb93e96834e125c7b276c971ea45438567b347d5ecb76",
+        "package.json": "9ddf88847b50fb2a34a90219ecf2a8e3a096f7f04b48f7c74c64f73b3578b42e",
+        "scripts/runtime/provision-gift-wheel.py": "52a0299bc20d6f58767353dafa8fc3a31c49066d80684f9eff7824c98837c5d7",
+        "scripts/runtime/verify-gift-wheel.mjs": "a46514aa4112c237ff279edc1f2f9ce7e67fe35fc86f864b9270eda5737c17e5",
+        "tests/domain/gift-wheel.test.mjs": "37e609bf2833b0bd11494c50fe3e0093ef50bfb4c26ed791ca23b92d7d29bd38",
+        "tests/domain/protected-widget-user.test.mjs": "7d83eca9fe54bedfadbad61bb19f2b0bb6dc71facb5870c07ae415ab5a12c384",
+        "tests/domain/schema-startup.test.mjs": "a7154ea904718832fc85540f96f88d7043c3e0f9fbe7d87ccf9fe730a76c15e6",
+        "tests/gift-wheel/domain-behavior.test.mjs": "1ac26a4929bf1d892e4fcfaa227c406a28924485836f16b28207bcd8db4def6c",
+        "tests/gift-wheel/http.test.mjs": "7c13f543d52559f81daf64c55f073b576c2a42e08494e272c42f49da7c98b57a",
+        "tests/gift-wheel/machine-guard.test.mjs": "89d871a3c4bdaacf3ad3e5aa43667b2a995519367e8bce008ed4ae605cc15a80",
+        "tests/gift-wheel/replay.test.mjs": "11d0667b13c6a48329f90d382bfe3a6c5d24053f01bebfc45f50d54d958d0854",
+        "widget/public/embed/gift-wheel/v1/loader.js": "d9a90defa385403a0707a1bf4cc79db0ff7d697e59f3efd8694c8345caddf619",
+        "widget/scripts/browser-gift-wheel.mjs": "2daff0f0260ede2cac2701a75d271d63ff017bbb15d60e7e468a722112140cc5",
+        "widget/src/app/gift-wheel/gift-wheel.css": "5106e6f4c6701e880a36fdc82ef8641b62d7e03d6c30d4ad4fd60ef24cd04319",
+        "widget/src/app/gift-wheel/page.tsx": "e86a592e1331d92627a24fc2a5d36e8801c012b82806dfef8e0d6c80e73bd4cf",
+        "widget/src/features/gift-wheel/gift-wheel.tsx": "23772a454816dfa6d38fe095639d16402be5ebf13f4d8d6d5bea7efa4d60585b"
+      },
+      "applied_to_production": false
+    },
+    "local_test_seed": {
+      "materialized_path": "scripts/seed-test.mjs",
+      "sha256": "135d795f1ad503020c958a83e9458c7c76c4ac889a1033e8585f7cee57488be9"
+    }
+  },
+  "layout_reorganization": {
+    "relocated_domain_modules": 183,
+    "domain_groups": {
+      "access": 9,
+      "crm": 27,
+      "visits": 38,
+      "finance": 31,
+      "payroll": 38,
+      "operations": 8,
+      "imports": 25,
+      "reporting": 7
+    },
+    "backend_entrypoints": [
+      "modules/domain/server.mjs",
+      "modules/domain/migrate.mjs",
+      "scripts/worker.mjs"
+    ],
+    "relocated_widget_files": 10,
+    "relocated_yclients_files": 66,
+    "legacy_import_adapter": "scripts/migration/run_yclients_products.py",
+    "backend_references_to_relocated_tools": [
+      "modules/domain/imports/source-client-account-import.mjs",
+      "modules/domain/imports/source-visit-snapshot-update.mjs",
+      "modules/domain/imports/source-money-import.mjs",
+      "modules/domain/imports/yclients-retail-metadata.mjs",
+      "modules/domain/imports/source-money-refresh.mjs"
+    ],
+    "release_scope": "Structured local delivery. Existing production release preimages and historical migration approvals retain their original source tree hashes and approved identities.",
+    "verification": {
+      "syntax_ast_equivalence_path_normalized": 355,
+      "resolved_es_module_path_sites": 1595,
+      "unchanged_workflow_contracts": 40,
+      "node_backend": {
+        "passed": 949,
+        "failed": 0,
+        "skipped": 42
+      },
+      "widget_unit": {
+        "passed": 40,
+        "failed": 0
+      },
+      "widget_browser_synthetic": "booking summary, both loaders, gift iframe, retry and responsive interaction passed",
+      "yclients_targeted": {
+        "normalization_passed": 7,
+        "multibranch_passed": 8
+      },
+      "migration_python_baseline": "188 tests on both trees, same 30 failing or erroring test IDs, same causes",
+      "fresh_native_local_smoke": "Pinned Corteza, local PostgreSQL, runtime env, fresh test registry, native bootstrap, seed, migrate, authorization, API /health, 2 unauthenticated routes 401, worker once",
+      "protected_backup_runtime": "synthetic package import closure, unpacked file checksums, install/launcher allowlist; builds new layout pins, rejects legacy-layout pins as candidates without writing"
+    }
+  }
+}

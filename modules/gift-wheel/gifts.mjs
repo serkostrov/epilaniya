@@ -1,0 +1,7 @@
+import {readPolicy,filterRecords,requireRecord} from '../domain/access/auth.mjs';
+import {requireThat,DomainError} from '../domain/errors.mjs';
+export async function readGifts(tx,actor,{leadId,code}={}){
+ readPolicy(actor,'leads');requireThat((typeof leadId==='string'&&/^\d+$/.test(leadId))||(typeof code==='string'&&/^[A-F0-9]{32}$/.test(code)),'GIFT_FILTER_REQUIRED','Укажите заявку или код');
+ const args=[tx.networkId],clauses=[];if(leadId){args.push(leadId);clauses.push(`lead_id=$${args.length}`);}if(code){args.push(code);clauses.push(`code=$${args.length}`);}const rows=(await tx.query(`SELECT * FROM epilaniya_gift_wheel_gifts WHERE network_id=$1 AND ${clauses.join(' AND ')} ORDER BY issued_at DESC LIMIT 100`,args)).rows;const gifts=[];
+ for(const row of rows){let lead;try{lead=await tx.get('leads',String(row.lead_id));requireRecord(actor,lead);requireThat(filterRecords(actor,'leads',[lead]).length===1,'ROLE_FORBIDDEN','Нет доступа к заявке',403);}catch(error){if(!leadId&&error instanceof DomainError&&[403,404].includes(error.status))continue;throw error;}const expired=new Date(row.expires_at)<=new Date();const state=expired&&row.state!=='used'?'expired':row.state;gifts.push({code:row.code,label:row.label,state,expiresAt:new Date(row.expires_at).toISOString(),revision:row.revision,leadId:String(row.lead_id),issuedAt:new Date(row.issued_at).toISOString(),nextStep:state==='issued'?'confirmed':state==='confirmed'?'used':null});}return{gifts};
+}

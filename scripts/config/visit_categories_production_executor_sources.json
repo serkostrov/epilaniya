@@ -1,0 +1,15 @@
+{
+  "format": "epilaniya.visit-categories.production-executor-sources.v1",
+  "sources": {
+    "scripts/config/apply_visit_categories_production.py": "b83ef163f1181ec1c9c3c0b1150a28ce870bffdd7c9fe0864d8732db7fab52f6",
+    "scripts/config/apply_visit_categories_test.py": "c2646176c47c9ad2585972de2ac51044880f2f86bca334a918254b3e60803ade",
+    "scripts/config/common.py": "3c43f1c67f7a2502bf9327ed173967783ce074312b1d3cccae5ee2a3a69858cf",
+    "scripts/config/generate.py": "d764d5d2fc2b42912eb80b7ce9c3836259f1643e8f18a94724398ce289bf0238",
+    "scripts/config/plan_visit_categories_production.py": "021c0a75059fe25d51e7fda51149a492457a8453b3666d6bae9560a61aadb0e7",
+    "scripts/config/plan_visit_categories_test.py": "c07d89fdc1b9523083ca6605e4f917a586fb08658541dae62cab898f0884846b",
+    "scripts/config/visit_categories_plan_core.py": "99067f5bbdd7ae35a086c6afb62855a60284a65ac6b94afe7dca6cc1c9a65085",
+    "scripts/config/visit_categories_production_executor_core.py": "d4736f741e428255f57d835bdcfb121e253d970022dd0bf04fbc535e7c7a2ccc",
+    "scripts/deploy/backup.py": "64d0c90a5f700df7c9f77f48e2cd53cc1c701661325e8b78c1bcb12661f08ca4",
+    "scripts/runtime/runtime.py": "bf4132d8a91e467445dd08e26100f00b5adceb43ea07acc5ee2c3422c1d8e2df"
+  }
+}

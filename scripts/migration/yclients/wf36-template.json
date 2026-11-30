@@ -1,0 +1,679 @@
+{
+  "format": "epilaniya-wf36-template-v1",
+  "namespaceSlug": "epilaniya",
+  "metadataFields": [
+    {
+      "name": "source_category_tenant",
+      "label": "YCLIENTS: аккаунт категории",
+      "logical_type": "S",
+      "required": false,
+      "read_only": true,
+      "required_on_publish": false,
+      "notes": "Точный аккаунт исходной категории; ключ только вместе с ID категории.",
+      "corteza_kind": "String"
+    },
+    {
+      "name": "source_category_id",
+      "label": "YCLIENTS: ID категории",
+      "logical_type": "S",
+      "required": false,
+      "read_only": true,
+      "required_on_publish": false,
+      "notes": "Точный ID исходной категории; название не является ключом.",
+      "corteza_kind": "String"
+    },
+    {
+      "name": "source_category_name",
+      "label": "YCLIENTS: название категории",
+      "logical_type": "S",
+      "required": false,
+      "read_only": true,
+      "required_on_publish": false,
+      "notes": "Исходная подпись категории; не управляет рабочим каталогом.",
+      "corteza_kind": "String"
+    },
+    {
+      "name": "receipt_name",
+      "label": "Наименование для чека из источника",
+      "logical_type": "S",
+      "required": false,
+      "read_only": true,
+      "required_on_publish": false,
+      "notes": "Справочный исходный текст; не задаёт фискальное правило.",
+      "corteza_kind": "String"
+    },
+    {
+      "name": "sku",
+      "label": "Артикул из источника",
+      "logical_type": "S",
+      "required": false,
+      "read_only": true,
+      "required_on_publish": false,
+      "notes": "Справочный исходный артикул; не уникален.",
+      "corteza_kind": "String"
+    },
+    {
+      "name": "barcode",
+      "label": "Штрихкод из источника",
+      "logical_type": "S",
+      "required": false,
+      "read_only": true,
+      "required_on_publish": false,
+      "notes": "Справочное значение; не уникальный или проверенный GTIN.",
+      "corteza_kind": "String"
+    },
+    {
+      "name": "sale_unit",
+      "label": "Единица продажи из источника",
+      "logical_type": "S",
+      "required": false,
+      "read_only": true,
+      "required_on_publish": false,
+      "notes": "Справочная исходная единица; не меняет продажу.",
+      "corteza_kind": "String"
+    },
+    {
+      "name": "writeoff_unit",
+      "label": "Единица списания из источника",
+      "logical_type": "S",
+      "required": false,
+      "read_only": true,
+      "required_on_publish": false,
+      "notes": "Справочная исходная единица; складской учёт не включён.",
+      "corteza_kind": "String"
+    },
+    {
+      "name": "writeoff_per_sale_unit",
+      "label": "Коэффициент списания из источника",
+      "logical_type": "Q",
+      "required": false,
+      "read_only": true,
+      "required_on_publish": false,
+      "notes": "Справочное значение; не выполняет списание.",
+      "corteza_kind": "Number",
+      "precision": 4
+    },
+    {
+      "name": "net_mass_g",
+      "label": "Масса нетто, г из источника",
+      "logical_type": "N",
+      "required": false,
+      "read_only": true,
+      "required_on_publish": false,
+      "notes": "Справочное значение; не управляет складом или доставкой.",
+      "corteza_kind": "Number",
+      "precision": 0
+    }
+  ],
+  "nativeRetailFields": [
+    {
+      "name": "source_category_tenant",
+      "kind": "String",
+      "label": "YCLIENTS: аккаунт категории",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "source_category_id",
+      "kind": "String",
+      "label": "YCLIENTS: ID категории",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "source_category_name",
+      "kind": "String",
+      "label": "YCLIENTS: название категории",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "receipt_name",
+      "kind": "String",
+      "label": "Наименование для чека из источника",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "sku",
+      "kind": "String",
+      "label": "Артикул из источника",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "barcode",
+      "kind": "String",
+      "label": "Штрихкод из источника",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "sale_unit",
+      "kind": "String",
+      "label": "Единица продажи из источника",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "writeoff_unit",
+      "kind": "String",
+      "label": "Единица списания из источника",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "writeoff_per_sale_unit",
+      "kind": "Number",
+      "label": "Коэффициент списания из источника",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {
+        "precision": 4,
+        "step": "0.0001"
+      },
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "net_mass_g",
+      "kind": "Number",
+      "label": "Масса нетто, г из источника",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {
+        "precision": 0,
+        "step": "1"
+      },
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    }
+  ],
+  "workflowDefinition": {
+    "code": "WF-36",
+    "handle": "epilaniya_wf_36",
+    "title": "Дополнить реквизиты товаров YCLIENTS",
+    "phase": 7,
+    "trigger": "Адресное дополнение уже импортированных товаров",
+    "roles": [
+      "Уполномоченный оператор миграции",
+      "Настройщик"
+    ],
+    "steps": [
+      "Проверить native execute, сеть, филиал и права на товар",
+      "Сверить точные XLS и JSON-вложения по SHA-256, ID и строке источника",
+      "Сравнить внешнее сопоставление, код, имя, цену, активность и версию карточки",
+      "Показать контрольный хеш предпросмотра и проверить резервную копию",
+      "Атомарно сохранить только десять справочных реквизитов, аудит и идемпотентный итог"
+    ],
+    "modules": [
+      "retail_items",
+      "import_runs",
+      "audit_events",
+      "business_operations"
+    ],
+    "result": "В товарах видны подтверждённые категории, единицы и другие справочные реквизиты источника",
+    "failure": "Не меняет цену, доступность товара, себестоимость, складские остатки или движения; любое расхождение источника и карточки отклоняет пачку."
+  },
+  "workflowNative": {
+    "handle": "epilaniya_wf_36",
+    "meta": {
+      "name": "WF-36 · Дополнить реквизиты товаров YCLIENTS",
+      "description": "Проверить native execute, сеть, филиал и права на товар\nСверить точные XLS и JSON-вложения по SHA-256, ID и строке источника\nСравнить внешнее сопоставление, код, имя, цену, активность и версию карточки\nПоказать контрольный хеш предпросмотра и проверить резервную копию\nАтомарно сохранить только десять справочных реквизитов, аудит и идемпотентный итог\nРезультат: В товарах видны подтверждённые категории, единицы и другие справочные реквизиты источника\nОшибка: Не меняет цену, доступность товара, себестоимость, складские остатки или движения; любое расхождение источника и карточки отклоняет пачку.",
+      "visual": {}
+    },
+    "enabled": true,
+    "trace": false,
+    "keepSessions": 0,
+    "runAs": "0",
+    "ownedBy": "0",
+    "scope": {
+      "request": {
+        "@type": "String",
+        "@value": ""
+      },
+      "operationKey": {
+        "@type": "String",
+        "@value": ""
+      }
+    },
+    "steps": [
+      {
+        "stepID": "10",
+        "kind": "gateway",
+        "ref": "excl",
+        "meta": {
+          "name": "Проверить вход",
+          "visual": {
+            "xywh": [
+              0,
+              0,
+              200,
+              80
+            ]
+          }
+        }
+      },
+      {
+        "stepID": "20",
+        "kind": "function",
+        "ref": "httpRequestSend",
+        "meta": {
+          "name": "Выполнить атомарную операцию",
+          "visual": {
+            "xywh": [
+              0,
+              140,
+              240,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "url",
+            "type": "String",
+            "value": "http://127.0.0.1:18083/internal/workflows/WF-36"
+          },
+          {
+            "target": "method",
+            "type": "String",
+            "value": "POST"
+          },
+          {
+            "target": "headerAuthBearer",
+            "type": "String",
+            "value": "__RUNTIME_DOMAIN_WORKFLOW_SECRET__"
+          },
+          {
+            "target": "headerContentType",
+            "type": "String",
+            "value": "application/json"
+          },
+          {
+            "target": "body",
+            "type": "String",
+            "expr": "toJSON({\"actorId\": format(\"%s\", invoker), \"request\": request, \"operationKey\": operationKey})"
+          }
+        ],
+        "results": [
+          {
+            "target": "statusCode",
+            "type": "Integer",
+            "expr": "statusCode"
+          },
+          {
+            "target": "resultJSON",
+            "type": "String",
+            "expr": "body"
+          }
+        ]
+      },
+      {
+        "stepID": "30",
+        "kind": "gateway",
+        "ref": "excl",
+        "meta": {
+          "name": "Проверить результат",
+          "visual": {
+            "xywh": [
+              0,
+              280,
+              200,
+              80
+            ]
+          }
+        }
+      },
+      {
+        "stepID": "40",
+        "kind": "termination",
+        "meta": {
+          "name": "Готово",
+          "visual": {
+            "xywh": [
+              0,
+              420,
+              160,
+              80
+            ]
+          }
+        }
+      },
+      {
+        "stepID": "50",
+        "kind": "error",
+        "meta": {
+          "name": "Операция отклонена",
+          "visual": {
+            "xywh": [
+              300,
+              420,
+              200,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "message",
+            "type": "String",
+            "expr": "resultJSON"
+          }
+        ]
+      },
+      {
+        "stepID": "11",
+        "kind": "prompt",
+        "ref": "input",
+        "meta": {
+          "name": "Параметры операции",
+          "visual": {
+            "xywh": [
+              320,
+              0,
+              220,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "title",
+            "type": "String",
+            "value": "Дополнить реквизиты товаров YCLIENTS"
+          },
+          {
+            "target": "label",
+            "type": "String",
+            "value": "Параметры JSON"
+          },
+          {
+            "target": "message",
+            "type": "String",
+            "value": ""
+          },
+          {
+            "target": "inputValue",
+            "type": "String",
+            "value": "{}"
+          },
+          {
+            "target": "buttonLabel",
+            "type": "String",
+            "value": "Продолжить"
+          }
+        ],
+        "results": [
+          {
+            "target": "request",
+            "type": "String",
+            "expr": "value"
+          }
+        ]
+      },
+      {
+        "stepID": "12",
+        "kind": "prompt",
+        "ref": "input",
+        "meta": {
+          "name": "Ключ операции",
+          "visual": {
+            "xywh": [
+              600,
+              0,
+              220,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "title",
+            "type": "String",
+            "value": "Ключ операции"
+          },
+          {
+            "target": "label",
+            "type": "String",
+            "value": "Ключ"
+          },
+          {
+            "target": "message",
+            "type": "String",
+            "value": "При повторе после ошибки используйте прежний ключ."
+          },
+          {
+            "target": "inputValue",
+            "type": "String",
+            "expr": "format(\"native-%s-%s\", invoker, now())"
+          },
+          {
+            "target": "buttonLabel",
+            "type": "String",
+            "value": "Выполнить"
+          }
+        ],
+        "results": [
+          {
+            "target": "operationKey",
+            "type": "String",
+            "expr": "value"
+          }
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "parentID": "10",
+        "childID": "20",
+        "expr": "length(request) > 0 && length(operationKey) > 0"
+      },
+      {
+        "parentID": "10",
+        "childID": "11",
+        "expr": ""
+      },
+      {
+        "parentID": "11",
+        "childID": "12"
+      },
+      {
+        "parentID": "12",
+        "childID": "20"
+      },
+      {
+        "parentID": "20",
+        "childID": "30"
+      },
+      {
+        "parentID": "30",
+        "childID": "40",
+        "expr": "statusCode >= 200 && statusCode < 300"
+      },
+      {
+        "parentID": "30",
+        "childID": "50",
+        "expr": ""
+      }
+    ]
+  },
+  "registryWorkflowTemplate": {
+    "workflowID": null,
+    "handle": "epilaniya_wf_36",
+    "stepID": "10",
+    "roles": [
+      "Уполномоченный оператор миграции",
+      "Настройщик"
+    ],
+    "input": {
+      "request": "JSON-encoded String",
+      "operationKey": "String"
+    },
+    "output": {
+      "resultJSON": "String",
+      "statusCode": "Integer"
+    },
+    "triggerID": null,
+    "executePolicySource": "corteza"
+  },
+  "nativeExecuteOperation": "execute",
+  "allowedRoleHandles": [
+    "epilaniya-migration-operator",
+    "epilaniya-configurator"
+  ]
+}

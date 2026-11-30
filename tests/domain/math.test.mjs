@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {integer,allocate,linePrice,quantity,nonnegativeQuantity,evaluateFormula} from '../../modules/domain/math.mjs';
+test('integer money rejects floating point and preserves cents beyond JS safe integer input',()=>{assert.throws(()=>integer(1.1));assert.throws(()=>integer(Number.MAX_SAFE_INTEGER+1));assert.equal(integer('900719925474099'),900719925474099n);});
+test('largest remainder distributes all cents deterministically',()=>{assert.deepEqual(allocate(100n,[1n,1n,1n]),[34n,33n,33n]);for(let n=1;n<300;n++){const parts=allocate(BigInt(n),[15n,27n,91n,0n]);assert.equal(parts.reduce((a,b)=>a+b),BigInt(n));assert.equal(parts[3],0n);}});
+test('discount and fractional quantity round once at money boundary',()=>{assert.deepEqual(linePrice('3333','1.5','1000'),{gross:5000n,final:4500n,discount:500n});assert.equal(quantity('0.0001'),1n);assert.equal(nonnegativeQuantity('0.0000'),0n);assert.throws(()=>quantity('0'));assert.throws(()=>quantity('1.00001'));});
+test('formula evaluates explicit variables without execution or coercion',()=>{assert.equal(evaluateFormula({op:'div',args:[{op:'mul',args:[{var:'sales'},500]},10000]},{sales:'12000'}),600n);assert.throws(()=>evaluateFormula({op:'eval',args:['process.exit()']},{}));assert.throws(()=>evaluateFormula({var:'unprovided'},{}));assert.throws(()=>evaluateFormula({op:'div',args:[1,0]},{}));});

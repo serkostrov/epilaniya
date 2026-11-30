@@ -1,0 +1,104 @@
+{
+  "journal": {
+    "src": "/instructions/01-journal.png",
+    "alt": "Журнал: колонки сотрудников и записи Анны Соколовой и Марии Беловой",
+    "width": 1024,
+    "height": 1100
+  },
+  "newVisit": {
+    "src": "/instructions/02-new-visit.png",
+    "alt": "Основные поля новой записи: клиент, филиал, сотрудник и начало",
+    "width": 1400,
+    "height": 819
+  },
+  "clientForm": {
+    "src": "/instructions/03-client-form.png",
+    "alt": "Поля клиента Анны Соколовой: имя и контакты",
+    "width": 1400,
+    "height": 900
+  },
+  "messageHistory": {
+    "src": "/instructions/04-message-history.png",
+    "alt": "Переписка с Анной Соколовой о переносе записи и состояния сообщений",
+    "width": 768,
+    "height": 464
+  },
+  "moveVisit": {
+    "src": "/instructions/05-move-visit.png",
+    "alt": "Редактирование записи Анны Соколовой: услуги, сотрудник, дата, время и комментарий",
+    "width": 1400,
+    "height": 848
+  },
+  "visitStatus": {
+    "src": "/instructions/06-visit-status.png",
+    "alt": "Кнопки статусов «Ожидание», «Пришёл», «Не пришёл» и «Подтвердил» в карточке записи",
+    "width": 1382,
+    "height": 960
+  },
+  "clientCard": {
+    "src": "/instructions/07-client-card.png",
+    "alt": "Карточка Анны Соколовой с контактами и вкладками истории",
+    "width": 1116,
+    "height": 1086
+  },
+  "cashPayment": {
+    "src": "/instructions/08-cash-payment.png",
+    "alt": "Карточка записи с прямой кнопкой оплаты наличными",
+    "width": 1382,
+    "height": 960
+  },
+  "cardPayment": {
+    "src": "/instructions/09-card-payment.png",
+    "alt": "Карточка записи с прямой кнопкой оплаты картой",
+    "width": 1382,
+    "height": 960
+  },
+  "packagePayment": {
+    "src": "/instructions/10-package-payment.png",
+    "alt": "Списание услуг записи: подходящие остатки абонемента клиента",
+    "width": 672,
+    "height": 571
+  },
+  "employeeSchedule": {
+    "src": "/instructions/11-employee-schedule.png",
+    "alt": "Неделя Ольги Мироновой: рабочий день и перерыв",
+    "width": 1152,
+    "height": 940
+  },
+  "employeeScheduleForm": {
+    "src": "/instructions/12-employee-schedule-form.png",
+    "alt": "Добавление интервалов: дни, вид, начало, окончание и перерыв",
+    "width": 384,
+    "height": 783
+  },
+  "newVisitServices": {
+    "src": "/instructions/13-new-visit-services.png",
+    "alt": "Услуги записи, количество и автоматически рассчитанное окончание",
+    "width": 1400,
+    "height": 880
+  },
+  "visitResult": {
+    "src": "/instructions/14-visit-result.png",
+    "alt": "Запись Анны Соколовой: время, услуги и карточка клиента",
+    "width": 1382,
+    "height": 960
+  },
+  "paymentResult": {
+    "src": "/instructions/15-payment-result.png",
+    "alt": "Оплаченная запись Анны Соколовой: сумма оплаты и статус",
+    "width": 1382,
+    "height": 960
+  },
+  "employeeScheduleMonth": {
+    "src": "/instructions/16-employee-schedule-month.png",
+    "alt": "Середина октября в рабочем расписании Ольги Мироновой",
+    "width": 1440,
+    "height": 242
+  },
+  "employeeScheduleMenu": {
+    "src": "/instructions/17-employee-schedule-menu.png",
+    "alt": "Меню действий с расписанием сотрудника",
+    "width": 128,
+    "height": 132
+  }
+}

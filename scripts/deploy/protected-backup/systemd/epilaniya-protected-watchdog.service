@@ -1,0 +1,10 @@
+[Unit]
+Description=Stop protected capture if disk space is low
+OnFailure=epilaniya-protected-watchdog-failure.service
+
+[Service]
+Type=oneshot
+User=root
+Environment=MIN_FREE_BYTES=2147483648
+ExecStart=/bin/sh -c 'state=$$(/usr/bin/systemctl show --property=ActiveState --value epilaniya-protected-capture.service) || { /usr/bin/systemctl kill --kill-whom=all --signal=SIGKILL epilaniya-protected-capture.service; exit 1; }; case "$$state" in active|activating) :;; inactive|failed|deactivating) exit 0;; *) /usr/bin/systemctl kill --kill-whom=all --signal=SIGKILL epilaniya-protected-capture.service; exit 1;; esac; out=$$(/usr/bin/df -B1 --output=avail /var/lib/epilaniya-protected-backup) || { /usr/bin/systemctl kill --kill-whom=all --signal=SIGKILL epilaniya-protected-capture.service; exit 1; }; free=$$(printf "%%s\\n" "$$out" | /usr/bin/tail -n 1 | /usr/bin/tr -d " "); case "$$free" in ""|*[!0-9]*) /usr/bin/systemctl kill --kill-whom=all --signal=SIGKILL epilaniya-protected-capture.service; exit 1;; esac; case "$$MIN_FREE_BYTES" in ""|*[!0-9]*) /usr/bin/systemctl kill --kill-whom=all --signal=SIGKILL epilaniya-protected-capture.service; exit 1;; esac; if [ "$$free" -lt "$$MIN_FREE_BYTES" ]; then /usr/bin/systemctl kill --kill-whom=all --signal=SIGKILL epilaniya-protected-capture.service; exit 1; fi'
+TimeoutStartSec=15s

@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import {createPrivateKey,createPublicKey} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {makeAttestation} from '../../scripts/migration/mac-backup/attest.mjs';
+import {validatePayrollMacReceipt} from '../../modules/domain/payroll/payroll-mac-receipt.mjs';
+const [storageRoot,captureDirectory,keyFile]=process.argv.slice(2);
+const capture=JSON.parse(fs.readFileSync(`${captureDirectory}/capture.json`));
+const h='e'.repeat(64),profile='yclients-payroll-facts-v1';
+const request={networkId:'1',mode:'preview',profile,mappingVersion:profile,sourceSystem:'yclients',packet:{fixture:true}};
+const options={storageRoot,keyFile};
+const receipt=makeAttestation({mode:'receipt',captureDirectory,actorId:'2',operationKey:'synthetic:apply',request,attachmentHashes:[h]},options);
+const leaseNonce='f'.repeat(32);
+const lease=makeAttestation({mode:'lease',captureDirectory,receipt,nonce:leaseNonce},options);
+const apply={...request,mode:'apply',confirm:true,previewHash:h,backupReference:`mac-receipt:${receipt.payload.receiptId}`,sourceFileIds:['3'],checksums:{3:h}};
+assert.equal(validatePayrollMacReceipt({capture,receipt,lease,publicKey:createPublicKey(createPrivateKey(fs.readFileSync(keyFile))),actorId:'2',networkId:'1',operationKey:'synthetic:apply',receiptId:receipt.payload.receiptId,leaseNonce,expectedInstallationId:capture.installationId,expectedDatabaseId:capture.databaseId,request:apply,attachmentHashes:[h]}),true);

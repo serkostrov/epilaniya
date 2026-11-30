@@ -1,0 +1,14 @@
+[Unit]
+Description=Epilaniya protected backup capture
+BindsTo=epilaniya-protected-watchdog.timer
+After=epilaniya-protected-watchdog.timer
+
+[Service]
+Type=exec
+User=root
+UMask=0077
+ExecStart=/usr/bin/env -i PATH=/usr/bin:/bin LANG=C HOME=/root /usr/bin/python3 -I /usr/local/libexec/epilaniya-protected-backup/launcher.py capture
+KillMode=control-group
+RuntimeMaxSec=4h
+TimeoutStopSec=5s
+SendSIGKILL=yes

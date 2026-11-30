@@ -1,0 +1,14 @@
+[Unit]
+Description=Epilaniya payroll projection
+After=epilaniya-postgres.service
+Requires=epilaniya-postgres.service
+
+[Service]
+Type=oneshot
+User=epilaniya
+Group=epilaniya
+WorkingDirectory=/srv/epilaniya
+EnvironmentFile=/etc/epilaniya/payroll-projection.env
+ExecStart=/srv/epilaniya/.runtime/node/bin/node /srv/epilaniya/scripts/deploy/refresh-payroll-projection.mjs
+TimeoutStartSec=180
+Nice=10

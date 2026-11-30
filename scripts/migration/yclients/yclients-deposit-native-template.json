@@ -1,0 +1,1989 @@
+{
+  "format": "epilaniya-wf39-native-template-v1",
+  "designVersion": "2026-09-28-yclients-client-accounts-v1",
+  "namespaceSlug": "epilaniya",
+  "moduleDefinitions": [
+    {
+      "group": "Автоматизация и контроль",
+      "handle": "source_client_account_events",
+      "label": "Исходные операции счетов клиентов",
+      "write_mode": "command",
+      "phase": 7,
+      "tz": "4.13",
+      "versioned": false,
+      "storage_proposal": "dedicated_domain_table",
+      "fields": [
+        {
+          "name": "network_id",
+          "label": "Сеть",
+          "logical_type": "R:networks",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Из серверного контекста; неизменяемая принадлежность.",
+          "corteza_kind": "Record",
+          "reference": "networks",
+          "multi": false
+        },
+        {
+          "name": "source_system",
+          "label": "Система источника",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "source_file_sha256",
+          "label": "SHA-256 исходного файла",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "source_row_number",
+          "label": "Номер строки исходного файла",
+          "logical_type": "N",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Number",
+          "precision": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "label": "Отпечаток исходной операции",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Стабильный ключ строки источника; не ID операции YCLIENTS.",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "source_snapshot_json",
+          "label": "Исходные значения",
+          "logical_type": "J",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Хранить только необходимые для сверки поля; не публиковать персональные данные в служебных журналах.",
+          "corteza_kind": "String",
+          "multiline": true,
+          "json_encoded": true
+        },
+        {
+          "name": "normalized_phone",
+          "label": "Нормализованный телефон",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Единственное основание автоматического поиска клиента.",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "client_id",
+          "label": "Сопоставленный клиент",
+          "logical_type": "R:clients",
+          "required": false,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Пусто при отсутствии однозначного совпадения по телефону.",
+          "corteza_kind": "Record",
+          "reference": "clients",
+          "multi": false
+        },
+        {
+          "name": "branch_id",
+          "label": "Сопоставленный филиал",
+          "logical_type": "R:branches",
+          "required": false,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Пусто, пока адрес источника не сопоставлен с филиалом.",
+          "corteza_kind": "Record",
+          "reference": "branches",
+          "multi": false
+        },
+        {
+          "name": "source_branch_label",
+          "label": "Адрес операции источника",
+          "logical_type": "S",
+          "required": false,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "kind",
+          "label": "Вид операции",
+          "logical_type": "SEL:source_account_event",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Select",
+          "enum": "source_account_event",
+          "options": {
+            "open": "Открытие счёта",
+            "topup": "Пополнение",
+            "debit": "Списание"
+          }
+        },
+        {
+          "name": "amount_minor",
+          "label": "Сумма в копейках",
+          "logical_type": "M",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Абсолютная неотрицательная сумма; для открытия счёта 0.",
+          "corteza_kind": "Number",
+          "precision": 0
+        },
+        {
+          "name": "occurred_at",
+          "label": "Время операции",
+          "logical_type": "T",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "DateTime"
+        },
+        {
+          "name": "import_run_id",
+          "label": "Пакет импорта",
+          "logical_type": "R:import_runs",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Record",
+          "reference": "import_runs",
+          "multi": false
+        },
+        {
+          "name": "operation_id",
+          "label": "Бизнес-операция",
+          "logical_type": "R:business_operations",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Record",
+          "reference": "business_operations",
+          "multi": false
+        },
+        {
+          "name": "link_status",
+          "label": "Статус сопоставления",
+          "logical_type": "SEL:source_account_link",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Select",
+          "enum": "source_account_link",
+          "options": {
+            "matched": "Клиент сопоставлен",
+            "missing": "Клиент не найден",
+            "multi_account": "Несколько счетов на один телефон"
+          }
+        }
+      ],
+      "unique_keys": [
+        [
+          "network_id",
+          "source_system",
+          "source_fingerprint"
+        ]
+      ],
+      "checks": [
+        "Сумма неотрицательна и целочисленна",
+        "Открытие счёта имеет нулевую сумму",
+        "Клиент сопоставляется только по единственному нормализованному телефону",
+        "Исходная операция сама не создаёт кассовое движение, продажу или свободный баланс"
+      ]
+    },
+    {
+      "group": "Автоматизация и контроль",
+      "handle": "source_client_account_snapshots",
+      "label": "Исходные остатки счетов клиентов",
+      "write_mode": "command",
+      "phase": 7,
+      "tz": "4.13",
+      "versioned": false,
+      "storage_proposal": "dedicated_domain_table",
+      "fields": [
+        {
+          "name": "network_id",
+          "label": "Сеть",
+          "logical_type": "R:networks",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Из серверного контекста; неизменяемая принадлежность.",
+          "corteza_kind": "Record",
+          "reference": "networks",
+          "multi": false
+        },
+        {
+          "name": "source_system",
+          "label": "Система источника",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "source_file_sha256",
+          "label": "SHA-256 исходного файла",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "source_row_number",
+          "label": "Номер строки исходного файла",
+          "logical_type": "N",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Number",
+          "precision": 0
+        },
+        {
+          "name": "source_key",
+          "label": "Ключ исходной строки",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Стабильный ключ строки источника; в XLS нет ID счёта YCLIENTS.",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "source_snapshot_json",
+          "label": "Исходные значения",
+          "logical_type": "J",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Срез, ограниченный необходимыми для сверки полями; не рабочий клиентский счёт.",
+          "corteza_kind": "String",
+          "multiline": true,
+          "json_encoded": true
+        },
+        {
+          "name": "normalized_phone",
+          "label": "Нормализованный телефон",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Единственное основание автоматического поиска клиента.",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "client_id",
+          "label": "Сопоставленный клиент",
+          "logical_type": "R:clients",
+          "required": false,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Пусто при отсутствии однозначного совпадения по телефону.",
+          "corteza_kind": "Record",
+          "reference": "clients",
+          "multi": false
+        },
+        {
+          "name": "link_status",
+          "label": "Статус сопоставления",
+          "logical_type": "SEL:source_account_link",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Select",
+          "enum": "source_account_link",
+          "options": {
+            "matched": "Клиент сопоставлен",
+            "missing": "Клиент не найден",
+            "multi_account": "Несколько счетов на один телефон"
+          }
+        },
+        {
+          "name": "account_type",
+          "label": "Тип счёта источника",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Исходная подпись типа; не ID и не правило использования денег.",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "balance_minor",
+          "label": "Остаток в копейках",
+          "logical_type": "M",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Number",
+          "precision": 0
+        },
+        {
+          "name": "topups_minor",
+          "label": "Всего пополнено в копейках",
+          "logical_type": "M",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Number",
+          "precision": 0
+        },
+        {
+          "name": "debits_minor",
+          "label": "Всего списано в копейках",
+          "logical_type": "M",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Number",
+          "precision": 0
+        },
+        {
+          "name": "import_run_id",
+          "label": "Пакет импорта",
+          "logical_type": "R:import_runs",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Record",
+          "reference": "import_runs",
+          "multi": false
+        },
+        {
+          "name": "operation_id",
+          "label": "Бизнес-операция",
+          "logical_type": "R:business_operations",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Record",
+          "reference": "business_operations",
+          "multi": false
+        }
+      ],
+      "unique_keys": [
+        [
+          "network_id",
+          "source_system",
+          "source_key"
+        ]
+      ],
+      "checks": [
+        "Все три суммы неотрицательны и целочисленны",
+        "Срез сверяется с журналом исходных операций",
+        "Совпадение телефона не объединяет несколько исходных счетов",
+        "Срез сам не создаёт клиентский баланс, кассовое движение или продажу"
+      ]
+    }
+  ],
+  "registryModules": {
+    "source_client_account_events": {
+      "table": "epilaniya_source_client_account_events",
+      "writeMode": "command",
+      "fields": [
+        {
+          "name": "network_id",
+          "label": "Сеть",
+          "logical_type": "R:networks",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Из серверного контекста; неизменяемая принадлежность.",
+          "corteza_kind": "Record",
+          "reference": "networks",
+          "multi": false
+        },
+        {
+          "name": "source_system",
+          "label": "Система источника",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "source_file_sha256",
+          "label": "SHA-256 исходного файла",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "source_row_number",
+          "label": "Номер строки исходного файла",
+          "logical_type": "N",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Number",
+          "precision": 0
+        },
+        {
+          "name": "source_fingerprint",
+          "label": "Отпечаток исходной операции",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Стабильный ключ строки источника; не ID операции YCLIENTS.",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "source_snapshot_json",
+          "label": "Исходные значения",
+          "logical_type": "J",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Хранить только необходимые для сверки поля; не публиковать персональные данные в служебных журналах.",
+          "corteza_kind": "String",
+          "multiline": true,
+          "json_encoded": true
+        },
+        {
+          "name": "normalized_phone",
+          "label": "Нормализованный телефон",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Единственное основание автоматического поиска клиента.",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "client_id",
+          "label": "Сопоставленный клиент",
+          "logical_type": "R:clients",
+          "required": false,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Пусто при отсутствии однозначного совпадения по телефону.",
+          "corteza_kind": "Record",
+          "reference": "clients",
+          "multi": false
+        },
+        {
+          "name": "branch_id",
+          "label": "Сопоставленный филиал",
+          "logical_type": "R:branches",
+          "required": false,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Пусто, пока адрес источника не сопоставлен с филиалом.",
+          "corteza_kind": "Record",
+          "reference": "branches",
+          "multi": false
+        },
+        {
+          "name": "source_branch_label",
+          "label": "Адрес операции источника",
+          "logical_type": "S",
+          "required": false,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "kind",
+          "label": "Вид операции",
+          "logical_type": "SEL:source_account_event",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Select",
+          "enum": "source_account_event",
+          "options": {
+            "open": "Открытие счёта",
+            "topup": "Пополнение",
+            "debit": "Списание"
+          }
+        },
+        {
+          "name": "amount_minor",
+          "label": "Сумма в копейках",
+          "logical_type": "M",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Абсолютная неотрицательная сумма; для открытия счёта 0.",
+          "corteza_kind": "Number",
+          "precision": 0
+        },
+        {
+          "name": "occurred_at",
+          "label": "Время операции",
+          "logical_type": "T",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "DateTime"
+        },
+        {
+          "name": "import_run_id",
+          "label": "Пакет импорта",
+          "logical_type": "R:import_runs",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Record",
+          "reference": "import_runs",
+          "multi": false
+        },
+        {
+          "name": "operation_id",
+          "label": "Бизнес-операция",
+          "logical_type": "R:business_operations",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Record",
+          "reference": "business_operations",
+          "multi": false
+        },
+        {
+          "name": "link_status",
+          "label": "Статус сопоставления",
+          "logical_type": "SEL:source_account_link",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Select",
+          "enum": "source_account_link",
+          "options": {
+            "matched": "Клиент сопоставлен",
+            "missing": "Клиент не найден",
+            "multi_account": "Несколько счетов на один телефон"
+          }
+        }
+      ],
+      "uniqueKeys": [
+        [
+          "network_id",
+          "source_system",
+          "source_fingerprint"
+        ]
+      ],
+      "versioned": false,
+      "checks": [
+        "Сумма неотрицательна и целочисленна",
+        "Открытие счёта имеет нулевую сумму",
+        "Клиент сопоставляется только по единственному нормализованному телефону",
+        "Исходная операция сама не создаёт кассовое движение, продажу или свободный баланс"
+      ]
+    },
+    "source_client_account_snapshots": {
+      "table": "epilaniya_source_client_account_snapshots",
+      "writeMode": "command",
+      "fields": [
+        {
+          "name": "network_id",
+          "label": "Сеть",
+          "logical_type": "R:networks",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Из серверного контекста; неизменяемая принадлежность.",
+          "corteza_kind": "Record",
+          "reference": "networks",
+          "multi": false
+        },
+        {
+          "name": "source_system",
+          "label": "Система источника",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "source_file_sha256",
+          "label": "SHA-256 исходного файла",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "source_row_number",
+          "label": "Номер строки исходного файла",
+          "logical_type": "N",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Number",
+          "precision": 0
+        },
+        {
+          "name": "source_key",
+          "label": "Ключ исходной строки",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Стабильный ключ строки источника; в XLS нет ID счёта YCLIENTS.",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "source_snapshot_json",
+          "label": "Исходные значения",
+          "logical_type": "J",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Срез, ограниченный необходимыми для сверки полями; не рабочий клиентский счёт.",
+          "corteza_kind": "String",
+          "multiline": true,
+          "json_encoded": true
+        },
+        {
+          "name": "normalized_phone",
+          "label": "Нормализованный телефон",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Единственное основание автоматического поиска клиента.",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "client_id",
+          "label": "Сопоставленный клиент",
+          "logical_type": "R:clients",
+          "required": false,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Пусто при отсутствии однозначного совпадения по телефону.",
+          "corteza_kind": "Record",
+          "reference": "clients",
+          "multi": false
+        },
+        {
+          "name": "link_status",
+          "label": "Статус сопоставления",
+          "logical_type": "SEL:source_account_link",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Select",
+          "enum": "source_account_link",
+          "options": {
+            "matched": "Клиент сопоставлен",
+            "missing": "Клиент не найден",
+            "multi_account": "Несколько счетов на один телефон"
+          }
+        },
+        {
+          "name": "account_type",
+          "label": "Тип счёта источника",
+          "logical_type": "S",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "Исходная подпись типа; не ID и не правило использования денег.",
+          "corteza_kind": "String"
+        },
+        {
+          "name": "balance_minor",
+          "label": "Остаток в копейках",
+          "logical_type": "M",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Number",
+          "precision": 0
+        },
+        {
+          "name": "topups_minor",
+          "label": "Всего пополнено в копейках",
+          "logical_type": "M",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Number",
+          "precision": 0
+        },
+        {
+          "name": "debits_minor",
+          "label": "Всего списано в копейках",
+          "logical_type": "M",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Number",
+          "precision": 0
+        },
+        {
+          "name": "import_run_id",
+          "label": "Пакет импорта",
+          "logical_type": "R:import_runs",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Record",
+          "reference": "import_runs",
+          "multi": false
+        },
+        {
+          "name": "operation_id",
+          "label": "Бизнес-операция",
+          "logical_type": "R:business_operations",
+          "required": true,
+          "read_only": true,
+          "required_on_publish": false,
+          "notes": "",
+          "corteza_kind": "Record",
+          "reference": "business_operations",
+          "multi": false
+        }
+      ],
+      "uniqueKeys": [
+        [
+          "network_id",
+          "source_system",
+          "source_key"
+        ]
+      ],
+      "versioned": false,
+      "checks": [
+        "Все три суммы неотрицательны и целочисленны",
+        "Срез сверяется с журналом исходных операций",
+        "Совпадение телефона не объединяет несколько исходных счетов",
+        "Срез сам не создаёт клиентский баланс, кассовое движение или продажу"
+      ]
+    }
+  },
+  "nativeModules": {
+    "source_client_account_events": {
+      "handle": "source_client_account_events",
+      "name": "Исходные операции счетов клиентов",
+      "meta": {},
+      "config": {
+        "dal": {
+          "ident": "epilaniya_source_client_account_events"
+        },
+        "recordRevisions": {
+          "enabled": false
+        }
+      },
+      "fields": [
+        {
+          "name": "network_id",
+          "kind": "Record",
+          "label": "Сеть",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "moduleID": "@ref:networks",
+            "labelField": "name",
+            "selectType": "default"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "source_system",
+          "kind": "String",
+          "label": "Система источника",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {},
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "source_file_sha256",
+          "kind": "String",
+          "label": "SHA-256 исходного файла",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {},
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "source_row_number",
+          "kind": "Number",
+          "label": "Номер строки исходного файла",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "precision": 0,
+            "step": "1"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "source_fingerprint",
+          "kind": "String",
+          "label": "Отпечаток исходной операции",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {},
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "source_snapshot_json",
+          "kind": "String",
+          "label": "Исходные значения",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "multiLine": true,
+            "useRichTextEditor": false
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "normalized_phone",
+          "kind": "String",
+          "label": "Нормализованный телефон",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {},
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "client_id",
+          "kind": "Record",
+          "label": "Сопоставленный клиент",
+          "isRequired": false,
+          "isMulti": false,
+          "options": {
+            "moduleID": "@ref:clients",
+            "labelField": "full_name",
+            "selectType": "default"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "branch_id",
+          "kind": "Record",
+          "label": "Сопоставленный филиал",
+          "isRequired": false,
+          "isMulti": false,
+          "options": {
+            "moduleID": "@ref:branches",
+            "labelField": "name",
+            "selectType": "default"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "source_branch_label",
+          "kind": "String",
+          "label": "Адрес операции источника",
+          "isRequired": false,
+          "isMulti": false,
+          "options": {},
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "kind",
+          "kind": "Select",
+          "label": "Вид операции",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "options": [
+              {
+                "value": "open",
+                "text": "Открытие счёта"
+              },
+              {
+                "value": "topup",
+                "text": "Пополнение"
+              },
+              {
+                "value": "debit",
+                "text": "Списание"
+              }
+            ],
+            "selectType": "default"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "amount_minor",
+          "kind": "Number",
+          "label": "Сумма в копейках",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "precision": 0,
+            "step": "1"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "occurred_at",
+          "kind": "DateTime",
+          "label": "Время операции",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "onlyDate": false,
+            "onlyTime": false
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "import_run_id",
+          "kind": "Record",
+          "label": "Пакет импорта",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "moduleID": "@ref:import_runs",
+            "labelField": "recordID",
+            "selectType": "default"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "operation_id",
+          "kind": "Record",
+          "label": "Бизнес-операция",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "moduleID": "@ref:business_operations",
+            "labelField": "command_code",
+            "selectType": "default"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "link_status",
+          "kind": "Select",
+          "label": "Статус сопоставления",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "options": [
+              {
+                "value": "matched",
+                "text": "Клиент сопоставлен"
+              },
+              {
+                "value": "missing",
+                "text": "Клиент не найден"
+              },
+              {
+                "value": "multi_account",
+                "text": "Несколько счетов на один телефон"
+              }
+            ],
+            "selectType": "default"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        }
+      ]
+    },
+    "source_client_account_snapshots": {
+      "handle": "source_client_account_snapshots",
+      "name": "Исходные остатки счетов клиентов",
+      "meta": {},
+      "config": {
+        "dal": {
+          "ident": "epilaniya_source_client_account_snapshots"
+        },
+        "recordRevisions": {
+          "enabled": false
+        }
+      },
+      "fields": [
+        {
+          "name": "network_id",
+          "kind": "Record",
+          "label": "Сеть",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "moduleID": "@ref:networks",
+            "labelField": "name",
+            "selectType": "default"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "source_system",
+          "kind": "String",
+          "label": "Система источника",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {},
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "source_file_sha256",
+          "kind": "String",
+          "label": "SHA-256 исходного файла",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {},
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "source_row_number",
+          "kind": "Number",
+          "label": "Номер строки исходного файла",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "precision": 0,
+            "step": "1"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "source_key",
+          "kind": "String",
+          "label": "Ключ исходной строки",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {},
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "source_snapshot_json",
+          "kind": "String",
+          "label": "Исходные значения",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "multiLine": true,
+            "useRichTextEditor": false
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "normalized_phone",
+          "kind": "String",
+          "label": "Нормализованный телефон",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {},
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "client_id",
+          "kind": "Record",
+          "label": "Сопоставленный клиент",
+          "isRequired": false,
+          "isMulti": false,
+          "options": {
+            "moduleID": "@ref:clients",
+            "labelField": "full_name",
+            "selectType": "default"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "link_status",
+          "kind": "Select",
+          "label": "Статус сопоставления",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "options": [
+              {
+                "value": "matched",
+                "text": "Клиент сопоставлен"
+              },
+              {
+                "value": "missing",
+                "text": "Клиент не найден"
+              },
+              {
+                "value": "multi_account",
+                "text": "Несколько счетов на один телефон"
+              }
+            ],
+            "selectType": "default"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "account_type",
+          "kind": "String",
+          "label": "Тип счёта источника",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {},
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "balance_minor",
+          "kind": "Number",
+          "label": "Остаток в копейках",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "precision": 0,
+            "step": "1"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "topups_minor",
+          "kind": "Number",
+          "label": "Всего пополнено в копейках",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "precision": 0,
+            "step": "1"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "debits_minor",
+          "kind": "Number",
+          "label": "Всего списано в копейках",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "precision": 0,
+            "step": "1"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "import_run_id",
+          "kind": "Record",
+          "label": "Пакет импорта",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "moduleID": "@ref:import_runs",
+            "labelField": "recordID",
+            "selectType": "default"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        },
+        {
+          "name": "operation_id",
+          "kind": "Record",
+          "label": "Бизнес-операция",
+          "isRequired": true,
+          "isMulti": false,
+          "options": {
+            "moduleID": "@ref:business_operations",
+            "labelField": "command_code",
+            "selectType": "default"
+          },
+          "config": {
+            "dal": {
+              "encodingStrategy": {
+                "json": {
+                  "ident": "values"
+                }
+              }
+            }
+          },
+          "expressions": {
+            "validators": [],
+            "sanitizers": [],
+            "formatters": []
+          },
+          "defaultValue": []
+        }
+      ]
+    }
+  },
+  "workflowDefinition": {
+    "code": "WF-39",
+    "handle": "epilaniya_wf_39",
+    "title": "Перенести операции по счетам клиентов",
+    "phase": 7,
+    "trigger": "Проверенные сетевые файлы операций и остатков YCLIENTS",
+    "roles": [
+      "Уполномоченный оператор миграции",
+      "Настройщик"
+    ],
+    "steps": [
+      "Повторно прочитать оба закреплённых XLS и сверить итоги по каждому телефону",
+      "Проверить единственный контакт клиента по телефону и повторные счета",
+      "Проверить предпросмотр и резервную копию",
+      "Атомарно сохранить исходные операции и срезы счетов с аудитом"
+    ],
+    "modules": [
+      "source_client_account_events",
+      "source_client_account_snapshots",
+      "clients",
+      "client_contacts",
+      "external_ids",
+      "import_runs",
+      "audit_events",
+      "business_operations"
+    ],
+    "result": "Исходные операции и остатки доступны для полной сверки перед отдельной активацией клиентских авансов",
+    "failure": "Не создаёт повторных кассовых движений, продаж или доступного аванса во время частичного импорта; отсутствие клиента и два счёта по телефону требуют отдельной сверки."
+  },
+  "registryWorkflow": {
+    "handle": "epilaniya_wf_39",
+    "stepID": "10"
+  },
+  "nativeWorkflow": {
+    "handle": "epilaniya_wf_39",
+    "meta": {
+      "name": "WF-39 · Перенести операции по счетам клиентов",
+      "description": "Повторно прочитать оба закреплённых XLS и сверить итоги по каждому телефону\nПроверить единственный контакт клиента по телефону и повторные счета\nПроверить предпросмотр и резервную копию\nАтомарно сохранить исходные операции и срезы счетов с аудитом\nРезультат: Исходные операции и остатки доступны для полной сверки перед отдельной активацией клиентских авансов\nОшибка: Не создаёт повторных кассовых движений, продаж или доступного аванса во время частичного импорта; отсутствие клиента и два счёта по телефону требуют отдельной сверки.",
+      "visual": {}
+    },
+    "enabled": true,
+    "trace": false,
+    "keepSessions": 0,
+    "runAs": "0",
+    "ownedBy": "0",
+    "scope": {
+      "request": {
+        "@type": "String",
+        "@value": ""
+      },
+      "operationKey": {
+        "@type": "String",
+        "@value": ""
+      }
+    },
+    "steps": [
+      {
+        "stepID": "10",
+        "kind": "gateway",
+        "ref": "excl",
+        "meta": {
+          "name": "Проверить вход",
+          "visual": {
+            "xywh": [
+              0,
+              0,
+              200,
+              80
+            ]
+          }
+        }
+      },
+      {
+        "stepID": "20",
+        "kind": "function",
+        "ref": "httpRequestSend",
+        "meta": {
+          "name": "Выполнить атомарную операцию",
+          "visual": {
+            "xywh": [
+              0,
+              140,
+              240,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "url",
+            "type": "String",
+            "value": "http://127.0.0.1:18083/internal/workflows/WF-39"
+          },
+          {
+            "target": "method",
+            "type": "String",
+            "value": "POST"
+          },
+          {
+            "target": "headerAuthBearer",
+            "type": "String",
+            "value": "__RUNTIME_DOMAIN_WORKFLOW_SECRET__"
+          },
+          {
+            "target": "headerContentType",
+            "type": "String",
+            "value": "application/json"
+          },
+          {
+            "target": "body",
+            "type": "String",
+            "expr": "toJSON({\"actorId\": format(\"%s\", invoker), \"request\": request, \"operationKey\": operationKey})"
+          }
+        ],
+        "results": [
+          {
+            "target": "statusCode",
+            "type": "Integer",
+            "expr": "statusCode"
+          },
+          {
+            "target": "resultJSON",
+            "type": "String",
+            "expr": "body"
+          }
+        ]
+      },
+      {
+        "stepID": "30",
+        "kind": "gateway",
+        "ref": "excl",
+        "meta": {
+          "name": "Проверить результат",
+          "visual": {
+            "xywh": [
+              0,
+              280,
+              200,
+              80
+            ]
+          }
+        }
+      },
+      {
+        "stepID": "40",
+        "kind": "termination",
+        "meta": {
+          "name": "Готово",
+          "visual": {
+            "xywh": [
+              0,
+              420,
+              160,
+              80
+            ]
+          }
+        }
+      },
+      {
+        "stepID": "50",
+        "kind": "error",
+        "meta": {
+          "name": "Операция отклонена",
+          "visual": {
+            "xywh": [
+              300,
+              420,
+              200,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "message",
+            "type": "String",
+            "expr": "resultJSON"
+          }
+        ]
+      },
+      {
+        "stepID": "11",
+        "kind": "prompt",
+        "ref": "input",
+        "meta": {
+          "name": "Параметры операции",
+          "visual": {
+            "xywh": [
+              320,
+              0,
+              220,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "title",
+            "type": "String",
+            "value": "Перенести операции по счетам клиентов"
+          },
+          {
+            "target": "label",
+            "type": "String",
+            "value": "Параметры JSON"
+          },
+          {
+            "target": "message",
+            "type": "String",
+            "value": ""
+          },
+          {
+            "target": "inputValue",
+            "type": "String",
+            "value": "{}"
+          },
+          {
+            "target": "buttonLabel",
+            "type": "String",
+            "value": "Продолжить"
+          }
+        ],
+        "results": [
+          {
+            "target": "request",
+            "type": "String",
+            "expr": "value"
+          }
+        ]
+      },
+      {
+        "stepID": "12",
+        "kind": "prompt",
+        "ref": "input",
+        "meta": {
+          "name": "Ключ операции",
+          "visual": {
+            "xywh": [
+              600,
+              0,
+              220,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "title",
+            "type": "String",
+            "value": "Ключ операции"
+          },
+          {
+            "target": "label",
+            "type": "String",
+            "value": "Ключ"
+          },
+          {
+            "target": "message",
+            "type": "String",
+            "value": "При повторе после ошибки используйте прежний ключ."
+          },
+          {
+            "target": "inputValue",
+            "type": "String",
+            "expr": "format(\"native-%s-%s\", invoker, now())"
+          },
+          {
+            "target": "buttonLabel",
+            "type": "String",
+            "value": "Выполнить"
+          }
+        ],
+        "results": [
+          {
+            "target": "operationKey",
+            "type": "String",
+            "expr": "value"
+          }
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "parentID": "10",
+        "childID": "20",
+        "expr": "length(request) > 0 && length(operationKey) > 0"
+      },
+      {
+        "parentID": "10",
+        "childID": "11",
+        "expr": ""
+      },
+      {
+        "parentID": "11",
+        "childID": "12"
+      },
+      {
+        "parentID": "12",
+        "childID": "20"
+      },
+      {
+        "parentID": "20",
+        "childID": "30"
+      },
+      {
+        "parentID": "30",
+        "childID": "40",
+        "expr": "statusCode >= 200 && statusCode < 300"
+      },
+      {
+        "parentID": "30",
+        "childID": "50",
+        "expr": ""
+      }
+    ]
+  },
+  "sqlStatements": [
+    "CREATE TABLE IF NOT EXISTS epilaniya_source_client_account_events (LIKE compose_record INCLUDING ALL);",
+    "CREATE UNIQUE INDEX IF NOT EXISTS epilaniya_source_client_account_events_identity_unique ON epilaniya_source_client_account_events ((values #>> '{network_id,0}'), (values #>> '{source_system,0}'), (values #>> '{source_fingerprint,0}')) WHERE deleted_at IS NULL;",
+    "CREATE TABLE IF NOT EXISTS epilaniya_source_client_account_snapshots (LIKE compose_record INCLUDING ALL);",
+    "CREATE UNIQUE INDEX IF NOT EXISTS epilaniya_source_client_account_snapshots_identity_unique ON epilaniya_source_client_account_snapshots ((values #>> '{network_id,0}'), (values #>> '{source_system,0}'), (values #>> '{source_key,0}')) WHERE deleted_at IS NULL;"
+  ]
+}

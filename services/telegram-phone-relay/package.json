@@ -1,0 +1,7 @@
+{
+  "name": "epilaniya-telegram-phone-relay",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": ">=22" },
+  "scripts": { "start": "node index.mjs" }
+}

@@ -1,0 +1,367 @@
+{
+  "format": "epilaniya-wf35-template-v1",
+  "namespaceSlug": "epilaniya",
+  "leadField": {
+    "name": "source_planned_budget_minor",
+    "label": "Плановый бюджет сделки",
+    "logical_type": "M",
+    "required": false,
+    "read_only": true,
+    "required_on_publish": false,
+    "notes": "Сумма в копейках из «Бюджет ₽» amoCRM: только оценка заявки, не продажа, оплата, выручка или LTV; ноль источника отличается от отсутствия значения.",
+    "corteza_kind": "Number",
+    "precision": 0
+  },
+  "nativeLeadField": {
+    "name": "source_planned_budget_minor",
+    "kind": "Number",
+    "label": "Плановый бюджет сделки",
+    "isRequired": false,
+    "isMulti": false,
+    "options": {
+      "precision": 0,
+      "step": "1"
+    },
+    "config": {
+      "dal": {
+        "encodingStrategy": {
+          "json": {
+            "ident": "values"
+          }
+        }
+      }
+    },
+    "expressions": {
+      "validators": [],
+      "sanitizers": [],
+      "formatters": []
+    },
+    "defaultValue": []
+  },
+  "workflowDefinition": {
+    "code": "WF-35",
+    "handle": "epilaniya_wf_35",
+    "title": "Дополнить плановый бюджет заявки amoCRM",
+    "phase": 7,
+    "trigger": "Адресное дополнение проверенных импортированных сделок",
+    "roles": [
+      "Уполномоченный оператор миграции",
+      "Настройщик"
+    ],
+    "steps": [
+      "Проверить native execute, сеть и филиалы",
+      "Сверить исходный CSV-вложение по SHA-256, ID, порядку и хешу каждой строки",
+      "Сравнить существующие заявки, версии и исходную принадлежность",
+      "Показать контрольный хеш предпросмотра",
+      "Атомарно сохранить только плановые суммы, аудит и идемпотентный итог"
+    ],
+    "modules": [
+      "leads",
+      "audit_events",
+      "business_operations"
+    ],
+    "result": "В заявках видна сумма-оценка из источника, включая явный ноль",
+    "failure": "Никакой продажи, оплаты, выручки, LTV или перехода воронки; конфликт версии или расхождение CSV отклоняют всю пачку."
+  },
+  "workflowNative": {
+    "handle": "epilaniya_wf_35",
+    "meta": {
+      "name": "WF-35 · Дополнить плановый бюджет заявки amoCRM",
+      "description": "Проверить native execute, сеть и филиалы\nСверить исходный CSV-вложение по SHA-256, ID, порядку и хешу каждой строки\nСравнить существующие заявки, версии и исходную принадлежность\nПоказать контрольный хеш предпросмотра\nАтомарно сохранить только плановые суммы, аудит и идемпотентный итог\nРезультат: В заявках видна сумма-оценка из источника, включая явный ноль\nОшибка: Никакой продажи, оплаты, выручки, LTV или перехода воронки; конфликт версии или расхождение CSV отклоняют всю пачку.",
+      "visual": {}
+    },
+    "enabled": true,
+    "trace": false,
+    "keepSessions": 0,
+    "runAs": "0",
+    "ownedBy": "0",
+    "scope": {
+      "request": {
+        "@type": "String",
+        "@value": ""
+      },
+      "operationKey": {
+        "@type": "String",
+        "@value": ""
+      }
+    },
+    "steps": [
+      {
+        "stepID": "10",
+        "kind": "gateway",
+        "ref": "excl",
+        "meta": {
+          "name": "Проверить вход",
+          "visual": {
+            "xywh": [
+              0,
+              0,
+              200,
+              80
+            ]
+          }
+        }
+      },
+      {
+        "stepID": "20",
+        "kind": "function",
+        "ref": "httpRequestSend",
+        "meta": {
+          "name": "Выполнить атомарную операцию",
+          "visual": {
+            "xywh": [
+              0,
+              140,
+              240,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "url",
+            "type": "String",
+            "value": "http://127.0.0.1:18083/internal/workflows/WF-35"
+          },
+          {
+            "target": "method",
+            "type": "String",
+            "value": "POST"
+          },
+          {
+            "target": "headerAuthBearer",
+            "type": "String",
+            "value": "__RUNTIME_DOMAIN_WORKFLOW_SECRET__"
+          },
+          {
+            "target": "headerContentType",
+            "type": "String",
+            "value": "application/json"
+          },
+          {
+            "target": "body",
+            "type": "String",
+            "expr": "toJSON({\"actorId\": format(\"%s\", invoker), \"request\": request, \"operationKey\": operationKey})"
+          }
+        ],
+        "results": [
+          {
+            "target": "statusCode",
+            "type": "Integer",
+            "expr": "statusCode"
+          },
+          {
+            "target": "resultJSON",
+            "type": "String",
+            "expr": "body"
+          }
+        ]
+      },
+      {
+        "stepID": "30",
+        "kind": "gateway",
+        "ref": "excl",
+        "meta": {
+          "name": "Проверить результат",
+          "visual": {
+            "xywh": [
+              0,
+              280,
+              200,
+              80
+            ]
+          }
+        }
+      },
+      {
+        "stepID": "40",
+        "kind": "termination",
+        "meta": {
+          "name": "Готово",
+          "visual": {
+            "xywh": [
+              0,
+              420,
+              160,
+              80
+            ]
+          }
+        }
+      },
+      {
+        "stepID": "50",
+        "kind": "error",
+        "meta": {
+          "name": "Операция отклонена",
+          "visual": {
+            "xywh": [
+              300,
+              420,
+              200,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "message",
+            "type": "String",
+            "expr": "resultJSON"
+          }
+        ]
+      },
+      {
+        "stepID": "11",
+        "kind": "prompt",
+        "ref": "input",
+        "meta": {
+          "name": "Параметры операции",
+          "visual": {
+            "xywh": [
+              320,
+              0,
+              220,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "title",
+            "type": "String",
+            "value": "Дополнить плановый бюджет заявки amoCRM"
+          },
+          {
+            "target": "label",
+            "type": "String",
+            "value": "Параметры JSON"
+          },
+          {
+            "target": "message",
+            "type": "String",
+            "value": ""
+          },
+          {
+            "target": "inputValue",
+            "type": "String",
+            "value": "{}"
+          },
+          {
+            "target": "buttonLabel",
+            "type": "String",
+            "value": "Продолжить"
+          }
+        ],
+        "results": [
+          {
+            "target": "request",
+            "type": "String",
+            "expr": "value"
+          }
+        ]
+      },
+      {
+        "stepID": "12",
+        "kind": "prompt",
+        "ref": "input",
+        "meta": {
+          "name": "Ключ операции",
+          "visual": {
+            "xywh": [
+              600,
+              0,
+              220,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "title",
+            "type": "String",
+            "value": "Ключ операции"
+          },
+          {
+            "target": "label",
+            "type": "String",
+            "value": "Ключ"
+          },
+          {
+            "target": "message",
+            "type": "String",
+            "value": "При повторе после ошибки используйте прежний ключ."
+          },
+          {
+            "target": "inputValue",
+            "type": "String",
+            "expr": "format(\"native-%s-%s\", invoker, now())"
+          },
+          {
+            "target": "buttonLabel",
+            "type": "String",
+            "value": "Выполнить"
+          }
+        ],
+        "results": [
+          {
+            "target": "operationKey",
+            "type": "String",
+            "expr": "value"
+          }
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "parentID": "10",
+        "childID": "20",
+        "expr": "length(request) > 0 && length(operationKey) > 0"
+      },
+      {
+        "parentID": "10",
+        "childID": "11",
+        "expr": ""
+      },
+      {
+        "parentID": "11",
+        "childID": "12"
+      },
+      {
+        "parentID": "12",
+        "childID": "20"
+      },
+      {
+        "parentID": "20",
+        "childID": "30"
+      },
+      {
+        "parentID": "30",
+        "childID": "40",
+        "expr": "statusCode >= 200 && statusCode < 300"
+      },
+      {
+        "parentID": "30",
+        "childID": "50",
+        "expr": ""
+      }
+    ]
+  },
+  "allowedRoleHandles": [
+    "epilaniya-migration-operator",
+    "epilaniya-configurator"
+  ],
+  "nativeExecuteOperation": "execute",
+  "registryWorkflowTemplate": {
+    "workflowID": "0",
+    "handle": "epilaniya_wf_35",
+    "stepID": "10",
+    "roles": [
+      "epilaniya-migration-operator",
+      "epilaniya-configurator"
+    ],
+    "input": "request+operationKey",
+    "output": "HTTP bridge result",
+    "triggerID": "0",
+    "executePolicySource": "corteza"
+  }
+}

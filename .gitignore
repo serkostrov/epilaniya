@@ -1,0 +1,29 @@
+.runtime/
+work/
+widget/.next/
+widget/.next-build/
+widget/*.tsbuildinfo
+node_modules/
+**/node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+.DS_Store
+__pycache__/
+*.py[cod]
+frontend/.next/
+frontend/.next-build/
+frontend/storybook-static/
+frontend/test-results/
+frontend/playwright-report/
+frontend/*.tsbuildinfo
+.next-docs/
+
+# Private deployment bundles, handoff credentials and browser sessions
+.deploy/
+.playwright-cli/
+output/playwright/
+
+# Intermediate build output of docs/render-diagrams.mjs
+docs/.diagrams-rendered.json

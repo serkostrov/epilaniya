@@ -1,0 +1,31 @@
+{
+  "name": "epilaniya-corteza-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node modules/domain/server.mjs",
+    "test": "node --test tests/domain/*.test.mjs tests/integrations/*.test.mjs tests/public-booking/*.test.mjs tests/gift-wheel/*.test.mjs",
+    "test:public-booking": "node --test tests/public-booking/*.test.mjs",
+    "test:domain": "node --test tests/domain/*.test.mjs",
+    "test:acceptance": "EPILANIYA_LIVE_TESTS=1 node --test --test-concurrency=1 tests/acceptance/*.test.mjs",
+    "migrate": "node modules/domain/migrate.mjs",
+    "seed:test": "node scripts/seed-test.mjs",
+    "test:all": "EPILANIYA_LIVE_TESTS=1 EPILANIYA_LIVE_REPORTING=1 node --test --test-reporter=tap --test-concurrency=1 tests/domain/*.test.mjs tests/integrations/*.test.mjs tests/acceptance/*.test.mjs",
+    "local:start": "python3 scripts/local.py start",
+    "local:stop": "python3 scripts/local.py stop",
+    "local:status": "python3 scripts/local.py status",
+    "worker:once": "node scripts/worker.mjs --once",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "frontend:test": "npm --prefix frontend test",
+    "storybook": "npm --prefix frontend run storybook",
+    "test:gift-wheel": "node --test tests/gift-wheel/*.test.mjs"
+  },
+  "dependencies": {
+    "pg": "8.16.3"
+  }
+}

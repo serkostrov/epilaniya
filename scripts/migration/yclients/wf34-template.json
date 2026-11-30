@@ -1,0 +1,1129 @@
+{
+  "format": "epilaniya-wf34-template-v1",
+  "namespaceSlug": "epilaniya",
+  "workflowDefinition": {
+    "code": "WF-34",
+    "handle": "epilaniya_wf_34",
+    "title": "Скорректировать запись YCLIENTS",
+    "phase": 7,
+    "trigger": "Ручное уточнение записи YCLIENTS",
+    "roles": [
+      "Управляющая",
+      "Администратор",
+      "Настройщик"
+    ],
+    "steps": [
+      "Проверить native execute и права чтения записи YCLIENTS и связанного клиента",
+      "Проверить сеть, филиал, ревизию и причину",
+      "Изменить только разрешённые отображаемые уточнения",
+      "Сохранить аудит и идемпотентный итог"
+    ],
+    "modules": [
+      "legacy_visits",
+      "audit_events",
+      "business_operations"
+    ],
+    "result": "Исходная запись YCLIENTS сохранена; отображение и подтверждённая ссылка обновлены",
+    "failure": "Не создаёт активный визит, резервирование, продажу или деньги; поля источника и принадлежность записи YCLIENTS не изменяются."
+  },
+  "workflowNative": {
+    "handle": "epilaniya_wf_34",
+    "meta": {
+      "name": "WF-34 · Скорректировать запись YCLIENTS",
+      "description": "Проверить native execute и права чтения записи YCLIENTS и связанного клиента\nПроверить сеть, филиал, ревизию и причину\nИзменить только разрешённые отображаемые уточнения\nСохранить аудит и идемпотентный итог\nРезультат: Исходная запись YCLIENTS сохранена; отображение и подтверждённая ссылка обновлены\nОшибка: Не создаёт активный визит, резервирование, продажу или деньги; поля источника и принадлежность записи YCLIENTS не изменяются.",
+      "visual": {}
+    },
+    "enabled": true,
+    "trace": false,
+    "keepSessions": 0,
+    "runAs": "0",
+    "ownedBy": "0",
+    "scope": {
+      "request": {
+        "@type": "String",
+        "@value": ""
+      },
+      "operationKey": {
+        "@type": "String",
+        "@value": ""
+      }
+    },
+    "steps": [
+      {
+        "stepID": "10",
+        "kind": "gateway",
+        "ref": "excl",
+        "meta": {
+          "name": "Проверить вход",
+          "visual": {
+            "xywh": [
+              0,
+              0,
+              200,
+              80
+            ]
+          }
+        }
+      },
+      {
+        "stepID": "20",
+        "kind": "function",
+        "ref": "httpRequestSend",
+        "meta": {
+          "name": "Выполнить атомарную операцию",
+          "visual": {
+            "xywh": [
+              0,
+              140,
+              240,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "url",
+            "type": "String",
+            "value": "http://127.0.0.1:18083/internal/workflows/WF-34"
+          },
+          {
+            "target": "method",
+            "type": "String",
+            "value": "POST"
+          },
+          {
+            "target": "headerAuthBearer",
+            "type": "String",
+            "value": "__RUNTIME_DOMAIN_WORKFLOW_SECRET__"
+          },
+          {
+            "target": "headerContentType",
+            "type": "String",
+            "value": "application/json"
+          },
+          {
+            "target": "body",
+            "type": "String",
+            "expr": "toJSON({\"actorId\": format(\"%s\", invoker), \"request\": request, \"operationKey\": operationKey})"
+          }
+        ],
+        "results": [
+          {
+            "target": "statusCode",
+            "type": "Integer",
+            "expr": "statusCode"
+          },
+          {
+            "target": "resultJSON",
+            "type": "String",
+            "expr": "body"
+          }
+        ]
+      },
+      {
+        "stepID": "30",
+        "kind": "gateway",
+        "ref": "excl",
+        "meta": {
+          "name": "Проверить результат",
+          "visual": {
+            "xywh": [
+              0,
+              280,
+              200,
+              80
+            ]
+          }
+        }
+      },
+      {
+        "stepID": "40",
+        "kind": "termination",
+        "meta": {
+          "name": "Готово",
+          "visual": {
+            "xywh": [
+              0,
+              420,
+              160,
+              80
+            ]
+          }
+        }
+      },
+      {
+        "stepID": "50",
+        "kind": "error",
+        "meta": {
+          "name": "Операция отклонена",
+          "visual": {
+            "xywh": [
+              300,
+              420,
+              200,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "message",
+            "type": "String",
+            "expr": "resultJSON"
+          }
+        ]
+      },
+      {
+        "stepID": "11",
+        "kind": "prompt",
+        "ref": "input",
+        "meta": {
+          "name": "Параметры операции",
+          "visual": {
+            "xywh": [
+              320,
+              0,
+              220,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "title",
+            "type": "String",
+            "value": "Скорректировать запись YCLIENTS"
+          },
+          {
+            "target": "label",
+            "type": "String",
+            "value": "Параметры JSON"
+          },
+          {
+            "target": "message",
+            "type": "String",
+            "value": ""
+          },
+          {
+            "target": "inputValue",
+            "type": "String",
+            "value": "{}"
+          },
+          {
+            "target": "buttonLabel",
+            "type": "String",
+            "value": "Продолжить"
+          }
+        ],
+        "results": [
+          {
+            "target": "request",
+            "type": "String",
+            "expr": "value"
+          }
+        ]
+      },
+      {
+        "stepID": "12",
+        "kind": "prompt",
+        "ref": "input",
+        "meta": {
+          "name": "Ключ операции",
+          "visual": {
+            "xywh": [
+              600,
+              0,
+              220,
+              80
+            ]
+          }
+        },
+        "arguments": [
+          {
+            "target": "title",
+            "type": "String",
+            "value": "Ключ операции"
+          },
+          {
+            "target": "label",
+            "type": "String",
+            "value": "Ключ"
+          },
+          {
+            "target": "message",
+            "type": "String",
+            "value": "При повторе после ошибки используйте прежний ключ."
+          },
+          {
+            "target": "inputValue",
+            "type": "String",
+            "expr": "format(\"native-%s-%s\", invoker, now())"
+          },
+          {
+            "target": "buttonLabel",
+            "type": "String",
+            "value": "Выполнить"
+          }
+        ],
+        "results": [
+          {
+            "target": "operationKey",
+            "type": "String",
+            "expr": "value"
+          }
+        ]
+      }
+    ],
+    "paths": [
+      {
+        "parentID": "10",
+        "childID": "20",
+        "expr": "length(request) > 0 && length(operationKey) > 0"
+      },
+      {
+        "parentID": "10",
+        "childID": "11",
+        "expr": ""
+      },
+      {
+        "parentID": "11",
+        "childID": "12"
+      },
+      {
+        "parentID": "12",
+        "childID": "20"
+      },
+      {
+        "parentID": "20",
+        "childID": "30"
+      },
+      {
+        "parentID": "30",
+        "childID": "40",
+        "expr": "statusCode >= 200 && statusCode < 300"
+      },
+      {
+        "parentID": "30",
+        "childID": "50",
+        "expr": ""
+      }
+    ]
+  },
+  "legacyModule": {
+    "handle": "legacy_visits",
+    "label": "Записи YCLIENTS",
+    "write_mode": "technical",
+    "fields": [
+      {
+        "name": "network_id",
+        "label": "Сеть",
+        "logical_type": "R:networks",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "Record",
+        "reference": "networks",
+        "multi": false
+      },
+      {
+        "name": "branch_id",
+        "label": "Филиал источника",
+        "logical_type": "R:branches",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "Record",
+        "reference": "branches",
+        "multi": false
+      },
+      {
+        "name": "source_key",
+        "label": "Синтетический ключ строки",
+        "logical_type": "S",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "String"
+      },
+      {
+        "name": "source_file_sha256",
+        "label": "SHA-256 исходного файла",
+        "logical_type": "S",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "String"
+      },
+      {
+        "name": "source_row_start",
+        "label": "Первая строка Excel",
+        "logical_type": "N",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "Number",
+        "precision": 0
+      },
+      {
+        "name": "source_row_end",
+        "label": "Последняя строка Excel",
+        "logical_type": "N",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "Number",
+        "precision": 0
+      },
+      {
+        "name": "content_hash",
+        "label": "Хеш нормализованного содержания",
+        "logical_type": "S",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "String"
+      },
+      {
+        "name": "logical_candidate_key",
+        "label": "Ключ логического кандидата",
+        "logical_type": "S",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "String"
+      },
+      {
+        "name": "starts_at_local",
+        "label": "Местное начало из источника",
+        "logical_type": "S",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "String"
+      },
+      {
+        "name": "visit_date_local",
+        "label": "Дата визита из источника",
+        "logical_type": "D",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "DateTime"
+      },
+      {
+        "name": "employee_name",
+        "label": "Имя сотрудника в источнике",
+        "logical_type": "S",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "String"
+      },
+      {
+        "name": "client_name",
+        "label": "Имя клиента в источнике",
+        "logical_type": "S",
+        "required": false,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "String"
+      },
+      {
+        "name": "status",
+        "label": "Статус в источнике",
+        "logical_type": "S",
+        "required": false,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "String"
+      },
+      {
+        "name": "services_json",
+        "label": "Строки услуг источника",
+        "logical_type": "J",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "String",
+        "json_encoded": true
+      },
+      {
+        "name": "source_visit_json",
+        "label": "Исходные данные визита",
+        "logical_type": "J",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "String",
+        "json_encoded": true
+      },
+      {
+        "name": "client_source_key",
+        "label": "Кандидат строки клиента источника",
+        "logical_type": "S",
+        "required": false,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "String"
+      },
+      {
+        "name": "review_state",
+        "label": "Состояние проверки",
+        "logical_type": "SEL:legacy_visit_review",
+        "required": true,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "Select"
+      },
+      {
+        "name": "operator_correction_json",
+        "label": "Операторская корректировка",
+        "logical_type": "J",
+        "required": false,
+        "read_only": true,
+        "required_on_publish": false,
+        "corteza_kind": "String",
+        "json_encoded": true
+      }
+    ]
+  },
+  "nativeLegacyFields": [
+    {
+      "name": "network_id",
+      "kind": "Record",
+      "label": "Сеть",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {
+        "moduleID": "513126353490280449",
+        "labelField": "name",
+        "selectType": "default"
+      },
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "branch_id",
+      "kind": "Record",
+      "label": "Филиал источника",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {
+        "moduleID": "513126353490935809",
+        "labelField": "name",
+        "selectType": "default"
+      },
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "source_key",
+      "kind": "String",
+      "label": "Синтетический ключ строки",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "source_file_sha256",
+      "kind": "String",
+      "label": "SHA-256 исходного файла",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "source_row_start",
+      "kind": "Number",
+      "label": "Первая строка Excel",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {
+        "precision": 0,
+        "step": "1"
+      },
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "source_row_end",
+      "kind": "Number",
+      "label": "Последняя строка Excel",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {
+        "precision": 0,
+        "step": "1"
+      },
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "content_hash",
+      "kind": "String",
+      "label": "Хеш нормализованного содержания",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "logical_candidate_key",
+      "kind": "String",
+      "label": "Ключ логического кандидата",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "starts_at_local",
+      "kind": "String",
+      "label": "Местное начало из источника",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "visit_date_local",
+      "kind": "DateTime",
+      "label": "Дата визита из источника",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {
+        "onlyDate": true,
+        "onlyTime": false
+      },
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "employee_name",
+      "kind": "String",
+      "label": "Имя сотрудника в источнике",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "client_name",
+      "kind": "String",
+      "label": "Имя клиента в источнике",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "status",
+      "kind": "String",
+      "label": "Статус в источнике",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "services_json",
+      "kind": "String",
+      "label": "Строки услуг источника",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {
+        "multiLine": true,
+        "useRichTextEditor": false
+      },
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "source_visit_json",
+      "kind": "String",
+      "label": "Исходные данные визита",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {
+        "multiLine": true,
+        "useRichTextEditor": false
+      },
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "client_source_key",
+      "kind": "String",
+      "label": "Кандидат строки клиента источника",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {},
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "review_state",
+      "kind": "Select",
+      "label": "Состояние проверки",
+      "isRequired": true,
+      "isMulti": false,
+      "options": {
+        "options": [
+          {
+            "value": "client_candidate",
+            "text": "Есть кандидат клиента"
+          },
+          {
+            "value": "needs_review",
+            "text": "Требуется проверка"
+          }
+        ],
+        "selectType": "default"
+      },
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    },
+    {
+      "name": "operator_correction_json",
+      "kind": "String",
+      "label": "Операторская корректировка",
+      "isRequired": false,
+      "isMulti": false,
+      "options": {
+        "multiLine": true,
+        "useRichTextEditor": false
+      },
+      "config": {
+        "dal": {
+          "encodingStrategy": {
+            "json": {
+              "ident": "values"
+            }
+          }
+        }
+      },
+      "expressions": {
+        "validators": [],
+        "sanitizers": [],
+        "formatters": []
+      },
+      "defaultValue": []
+    }
+  ],
+  "correctionField": {
+    "name": "operator_correction_json",
+    "kind": "String",
+    "label": "Операторская корректировка",
+    "isRequired": false,
+    "isMulti": false,
+    "options": {
+      "multiLine": true,
+      "useRichTextEditor": false
+    },
+    "config": {
+      "dal": {
+        "encodingStrategy": {
+          "json": {
+            "ident": "values"
+          }
+        }
+      }
+    },
+    "expressions": {
+      "validators": [],
+      "sanitizers": [],
+      "formatters": []
+    },
+    "defaultValue": []
+  },
+  "actionContract": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "request",
+      "operationKey"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "request": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "urn:epilaniya:workflow:WF-34:request",
+        "title": "Скорректировать запись YCLIENTS",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "networkId": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "legacyVisitId": {
+            "type": "string",
+            "pattern": "^[0-9]+$"
+          },
+          "expectedRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "patch": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "startsAtLocal": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}$"
+              },
+              "clientName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "employeeName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "status": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "serviceNames": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 240
+                    },
+                    "maxItems": 50
+                  }
+                ]
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 4000
+              },
+              "clientId": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9]+$"
+                  }
+                ]
+              }
+            },
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "networkId",
+          "legacyVisitId",
+          "expectedRevision",
+          "reason",
+          "patch"
+        ]
+      },
+      "operationKey": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 200
+      }
+    },
+    "nativeWorkflowID": null
+  },
+  "allowedRoleHandles": [
+    "epilaniya-manager",
+    "epilaniya-administrator",
+    "epilaniya-configurator"
+  ],
+  "registryWorkflowTemplate": {
+    "workflowID": null,
+    "handle": "epilaniya_wf_34",
+    "stepID": "10",
+    "roles": [
+      "Управляющая",
+      "Администратор",
+      "Настройщик"
+    ],
+    "input": {
+      "request": "JSON-encoded String",
+      "operationKey": "String"
+    },
+    "output": {
+      "resultJSON": "String",
+      "statusCode": "Integer"
+    },
+    "triggerID": null,
+    "executePolicySource": "corteza"
+  },
+  "registryCorrectionField": {
+    "name": "operator_correction_json",
+    "label": "Операторская корректировка",
+    "logical_type": "J",
+    "required": false,
+    "read_only": true,
+    "required_on_publish": false,
+    "notes": "Только WF-34; отдельные отображаемые значения и подтверждённая ссылка на клиента. Исходные поля, филиал, сеть и бизнес-факты неизменны.",
+    "corteza_kind": "String",
+    "multiline": true,
+    "json_encoded": true
+  }
+}
